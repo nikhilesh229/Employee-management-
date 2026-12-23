@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon EMS Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2 class="logo">NEXUS<span> EMS.</span></h2>
+
+        <p class="menu-title">WORKSPACE</p>
+        <div class="nav active">▦ Dashboard</div>
+        <div class="nav" onclick="showForm()">＋ Add Employee</div>
+        <div class="nav" onclick="document.getElementById('employees').scrollIntoView({behavior:'smooth'})">♙ Employees</div>
+
+        <div class="sidebar-bottom">
+            <div class="admin">
+                <div class="avatar">A</div>
+                <div>
+                    <h4>Administrator</h4>
+                    <small>System Manager</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="welcome">WELCOME BACK 👋</p>
+                <h1>Employee Dashboard</h1>
+                <p class="subtitle">Manage your team in one place.</p>
+            </div>
+            <div class="top-right">
+                <span class="live">● SYSTEM ONLINE</span>
+                <div class="top-avatar">A</div>
+            </div>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card blue">
+                <div class="stat-icon">♙</div>
+                <p>Total Employees</p>
+                <h2 id="total">0</h2>
+                <small>Registered employees</small>
+            </div>
+
+            <div class="stat-card purple">
+                <div class="stat-icon">▤</div>
+                <p>Departments</p>
+                <h2 id="departments">0</h2>
+                <small>Active departments</small>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-icon">✓</div>
+                <p>Active Employees</p>
+                <h2 id="active">0</h2>
+                <small>Currently registered</small>
+            </div>
+
+        </section>
+
+        <section class="form-box" id="formBox">
+            <h2 id="formTitle">＋ Add New Employee</h2>
+
+            <form id="employeeForm">
+                <div class="form-grid">
+
+                    <div>
+                        <label>Full Name</label>
+                        <input id="name" type="text" placeholder="Enter full name" required>
+                    </div>
+
+                    <div>
+                        <label>Email Address</label>
+                        <input id="email" type="email" placeholder="Enter email" required>
+                    </div>
+
+                    <div>
+                        <label>Phone Number</label>
+                        <input id="phone" type="tel" placeholder="10 digit number" pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div>
+                        <label>Department</label>
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option>IT</option>
+                            <option>HR</option>
+                            <option>Finance</option>
+                            <option>Marketing</option>
+                            <option>Sales</option>
+                            <option>Design</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Designation</label>
+                        <input id="designation" type="text" placeholder="Job position" required>
+                    </div>
+
+                    <div>
+                        <label>Monthly Salary (₹)</label>
+                        <input id="salary" type="number" min="1" placeholder="Enter salary" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button class="primary-btn" type="submit">Save Employee ↗</button>
+                    <button class="cancel-btn" type="button" onclick="hideForm()">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="employee-section" id="employees">
+
+            <div class="section-header">
+                <div>
+                    <p class="welcome">TEAM MANAGEMENT</p>
+                    <h2>Employee Directory</h2>
+                </div>
+
+                <button class="primary-btn" onclick="showForm()">＋ Add Employee</button>
+            </div>
+
+            <div class="search-area">
+                <input type="text" id="search" placeholder="⌕  Search by name, email or department...">
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>EMPLOYEE</th>
+                            <th>EMAIL</th>
+                            <th>DEPARTMENT</th>
+                            <th>DESIGNATION</th>
+                            <th>SALARY</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeList"></tbody>
+                </table>
+            </div>
+
+            <div class="empty" id="emptyMessage">
+                <div>✧</div>
+                No employees found. Add your first employee!
+            </div>
+
+        </section>
+
+        <footer>© 2026 NEXUS EMS | Employee Management System</footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
